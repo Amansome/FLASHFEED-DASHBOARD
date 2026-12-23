@@ -70,8 +70,8 @@ router.post('/fetch', async (req, res) => {
         'anthropic-version': '2023-06-01',
       },
       body: JSON.stringify({
-        model: 'claude-sonnet-4-20250514',
-        max_tokens: 4000,
+        model: 'claude-opus-5-6',
+        max_tokens: 16000,
         messages: [{
           role: 'user',
           content: `Generate 12 realistic financial news articles for ${new Date().toDateString()}.
@@ -93,7 +93,8 @@ Return ONLY the JSON array.`,
     const claudeData = await claudeRes.json()
     if (claudeData.error) throw new Error(claudeData.error.message)
 
-    const raw = (claudeData.content?.[0]?.text || '')
+    // The first content block can be a thinking block, so pick the text block by type
+    const raw = (claudeData.content?.find(b => b.type === 'text')?.text || '')
       .replace(/^```json\s*/, '').replace(/^```\s*/, '').replace(/\s*```$/, '').trim()
     const incoming = JSON.parse(raw)
 

@@ -21,7 +21,7 @@ import config
 
 # ─── CONFIG ────────────────────────────────────────────────────────────────────
 OPENROUTER_API_KEY = config.require_env("OPENROUTER_API_KEY")  # .env OPENROUTER_API_KEY
-OPENROUTER_MODEL = "anthropic/claude-sonnet-4-5"
+OPENROUTER_MODEL = "anthropic/claude-opus-5.6"
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 DELAY_BETWEEN_CALLS = 1.5   # seconds between OpenRouter requests
 ARTICLE_WORD_LIMIT = 500    # max words pulled from each article
@@ -388,8 +388,7 @@ def get_ai_insight(stock: dict) -> dict | None:
         "messages": [
             {"role": "user", "content": build_analyst_prompt(stock)}
         ],
-        "temperature": 0.3,
-        "max_tokens": 600,
+        "max_tokens": 16000,   # includes the model's thinking tokens
     }
 
     headers = {
